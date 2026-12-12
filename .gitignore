@@ -1,0 +1,17 @@
+.openai/
+.env
+.env.*
+*.local
+node_modules/
+__pycache__/
+.venv/
+.DS_Store
+Thumbs.db
+full.task
+*.mov
+*.MOV
+*.webm
+*.mp4
+!dist/media/*.mp4
+ShotLab-*.csv
+ShotLab-*.html

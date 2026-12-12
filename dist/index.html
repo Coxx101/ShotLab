@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0f12">
+<title>ShotLab · 篮球投篮动作分析</title>
+<meta name="description" content="同步回看投篮视频和关节角度，逐帧对比参考动作并查看分析报告。">
+<link rel="icon" href="./logo.svg"><link rel="stylesheet" href="./main.css">
+</head>
+<body>
+<header><div class="wrap top">
+ <button class="brand" data-action="home" aria-label="ShotLab 首页"><img src="./logo.svg" alt="">SHOT<span>LAB</span></button>
+ <nav aria-label="主要功能">
+   <button data-action="home" class="active"><i data-i="pulse"></i>动作分析</button>
+   <button data-action="compare"><i data-i="compare"></i>动作对比</button>
+   <button data-action="library"><i data-i="folder"></i>视频库</button>
+ </nav>
+ <div class="topRight">
+   <button class="help" data-action="help" aria-label="使用说明"><i data-i="help"></i><span>使用说明</span></button>
+   <b></b>
+   <button class="primary" data-action="import"><i data-i="upload"></i>导入视频</button>
+ </div>
+</div></header>
+<main class="wrap">
+ <section id="work">
+ <div class="heading">
+  <h1 id="title">投篮动作分析</h1>
+  <div class="sources">
+    <button id="current" data-action="select" aria-haspopup="dialog"><i data-i="video"></i><span id="clipName">户外跳投</span><i data-i="down"></i></button>
+    <span class="sourceBadge" id="sourceBadge">样例实测</span>
+  </div>
+  <button class="outlined" id="export" aria-label="导出报告" data-action="export"><i data-i="download"></i><span>导出报告</span></button>
+ </div>
+ <div class="dashboard">
+  <div class="review card">
+   <div class="player" id="player">
+    <div id="screen">
+     <div class="feed" id="feed">
+      <video id="video" muted playsinline preload="auto" poster="./media/court.jpg"></video>
+      <canvas id="pose" aria-label="主视频关节标注"></canvas>
+      <span class="feedName" id="feedName"></span>
+     </div>
+     <div class="feed" id="second" hidden>
+      <video id="reference" muted playsinline preload="auto"></video>
+      <canvas id="poseRef" aria-label="参考动作关节标注"></canvas>
+      <span class="feedName" id="refName"></span>
+     </div>
+     <div class="hud">
+      <span id="stageTag"><em></em><span>动作回放</span></span>
+      <div class="layers">
+       <button id="skeleton" data-action="skeleton" aria-pressed="true" title="切换骨架"><i data-i="pose"></i>骨架</button>
+       <button id="angles" data-action="angles" aria-pressed="true" title="切换角度"><i data-i="angle"></i>角度</button>
+      </div>
+     </div>
+     <div id="loading">正在读取视频…</div>
+     <div id="overlayPlay" hidden></div>
+    </div>
+    <div class="controlBar">
+     <div id="track"><input type="range" id="seek" aria-label="播放进度" min="0" max="100" value="0" step="any"></div>
+     <div class="controls">
+      <button data-action="play" id="play" title="播放 / 暂停 (空格)" aria-label="播放"><i data-i="play"></i></button>
+      <button data-action="prev" title="上一帧 (←)" aria-label="上一帧"><i data-i="prev"></i></button>
+      <button data-action="next" title="下一帧 (→)" aria-label="下一帧"><i data-i="next"></i></button>
+      <span class="time"><strong id="clock">00:00.00</strong> <span>/</span> <span id="duration">00:03.56</span></span>
+      <div class="spacer"></div>
+      <button id="speed" data-action="speed" aria-label="播放倍速" aria-haspopup="true">1.0×</button>
+      <div id="rateMenu" hidden></div>
+      <button data-action="repeat" id="repeat" aria-label="循环播放" aria-pressed="false" title="循环播放"><i data-i="repeat"></i></button>
+      <button data-action="full" title="切换全屏" aria-label="切换全屏"><i data-i="full"></i></button>
+     </div>
+    </div>
+   </div>
+   <div id="stages" aria-label="投篮动作阶段"></div>
+  </div>
+  <aside id="insights">
+   <section class="score card">
+    <div class="blockTitle"><h2><i data-i="target"></i>综合评分</h2><button class="dim" data-action="score" title="评分依据" aria-label="评分依据"><i data-i="info"></i></button><button data-action="reference" id="chartRef"></button></div>
+    <div id="scores"></div>
+   </section>
+   <section class="tips card">
+    <div class="blockTitle"><h2><i data-i="bulb"></i>改进建议</h2></div>
+    <div id="tips"></div>
+   </section>
+  </aside>
+  <aside id="comparison" class="card" hidden></aside>
+ </div>
+ <section id="trend" class="card">
+  <div class="chartHead">
+   <h2><i data-i="chart"></i>关节角度变化</h2>
+   <div id="legend"></div>
+   <button id="ghost" class="switch" data-action="ghost" aria-pressed="false">参考曲线<span></span></button>
+  </div>
+  <div id="chart" role="slider" aria-label="关节角度时间轴" tabindex="0" aria-valuemin="0" aria-valuemax="100"><canvas></canvas><div id="tooltip" hidden></div></div>
+  <div class="chartFooter"><span id="meta"></span><span>点击或拖动曲线定位视频帧</span></div>
+ </section>
+ </section>
+ <section id="library" hidden></section>
+ <footer><span>ShotLab <b>/</b> Basketball Analytics</span><button data-action="method">分析方法与数据来源<i data-i="info"></i></button></footer>
+</main>
+<input hidden type="file" accept="video/*,.mov,.m4v" id="file">
+<dialog id="dialog" aria-labelledby="modalTitle"><div id="modal"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script type="module" src="./app.mjs"></script>
+</body></html>

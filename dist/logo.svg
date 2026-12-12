@@ -1,0 +1,7 @@
+<svg viewBox="0 0 52 44" xmlns="http://www.w3.org/2000/svg">
+<defs><clipPath id="ball"><circle cx="29" cy="22" r="19"/></clipPath></defs>
+<g fill="#ff7035" transform="skewX(-10) translate(5 0)"><circle cx="29" cy="22" r="19"/>
+<g clip-path="url(#ball)" stroke="#101115" stroke-width="2.35" fill="none" transform="rotate(-30 29 22)">
+<path d="M29 0V44M4 22H52M11 1C29 13 24 32 8 41M47 2C30 12 35 33 49 40"/></g>
+<path d="M-1 18h15l-1 3H4zm3 8h13l1 3H7zm5-16h13l-2 3h-6z"/></g>
+</svg>
